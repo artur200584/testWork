@@ -10,6 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // ...інші, що вже є...
+        tab: "bg-white text-foreground border border-input rounded-lg hover:bg-accent",
+        tabActive: "bg-gray-200 text-foreground border border-transparent rounded-lg hover:bg-gray-300",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
