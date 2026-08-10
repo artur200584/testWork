@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+Задача
+Налаштування проекту та базової навігації
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- Створення нового проекту на React
+- Підключення бібліотеки для стилізації (Tailwind)
+- Підключення готових UI-компонентів (shadcn)
+- Підключення бібліотеки для переходів між сторінками (React Router)
+- Створення сторінок-заготовок Users і Edit User
+- Створення меню зверху для перемикання сторінок
+- Розкладання коду по окремих файлах (сторінки, меню — окремо)
 
-Currently, two official plugins are available:
+Задача
+Сторінка Users
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* Верстка сторінки Users (заголовок, підказка про 3 департаменти)
+* Створення блоку фільтрів (Department, Country, Status)
+* Мультиселект з пошуком для кожного фільтра
+* Дизейблення фільтрів Country/Status, поки не обрано 3 департаменти
+* Скидання і дизейблення Country/Status при кількості департаментів менше 2
+* Створення кнопки-кошика для скидання всіх фільтрів до дефолту
+* Верстка таблиці користувачів (Full Name, Department, Country, Status)
+* Реалізація фільтрації таблиці за обраними фільтрами
+* Створення кнопки-кошика для видалення користувача з таблиці
+* Створення кнопки Add User
+* Створення компонента SingleSelect для одиночного вибору з пошуком
+* Верстка попапу (Dialog) з формою додавання
+* Створення полів форми: Full Name, Department, Country, Status
+* Підключення валідації форми через react-hook-form + zod
+* Реалізація кнопки Cancel, яка закриває попап і скидає форму
+* Реалізація кнопки Add, яка додає нового користувача у таблицю
+* Відкривання попапу при натисканні на кнопку Add User
+* Створення хука для читання/запису користувачів у localStorage
+* Підключення хука до сторінки Users замість звичайного useState
+* Перевірка, що додані та видалені користувачі зберігаються після перезавантаження сторінки
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Задача
+Сторінка Edit User
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+* Верстка сторінки Edit User (заголовок EDIT USER, секція User Information)
+* Створення селектора вибору User з пошуком
+* Підвантаження даних обраного юзера у форму редагування
+* Створення форми редагування (Full Name, Department, Country, Status)
+* Приховування форми, поки юзера не обрано
+* Відстеження змін у формі (порівняння поточних даних з початковими)
+* Реалізація кнопки Undo, яка за замовчуванням прихована
+* Поява кнопки Undo лише тоді, коли є незбережені зміни
+* Скидання форми до початкових значень при натисканні Undo
+* Реалізація кнопки Save, яка за замовчуванням задизейблена
+* Активація кнопки Save лише тоді, коли є незбережені зміни
+* Збереження змінених даних користувача через спільне localStorage-сховище при натисканні Save
